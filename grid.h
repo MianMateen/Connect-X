@@ -38,22 +38,43 @@ public:
   }
 
   bool checkconsec(std::string value, int n){
-    // Fix this in the morning becuase it won't work main issue trying to solve it how to get it to detect value in only one row/coloum/diagnol
-    int ntimes = 0
+    //checks each row 
     for (int i = 0; i < x; i++){
+      int ntimes = 0;
       for (int j = 0; j < y; j++){
         if(layout[i][j] == value){
           ntimes += 1;
           if(ntimes == n){
-            return true
-          }
-          else {
-            return false;
+            return true;
           }
         }
         else {
-          return false
+          ntimes = 0;
         }
+      }
+    }
+
+    //checks each column
+    for (int j = 0; j < y; i++){
+      int ntimes = 0;
+      for (int i = 0; i < x; j++){
+        if(layout[i][j] == value){
+          ntimes += 1;
+          if(ntimes == n){
+            return true;
+          }
+        }
+        else{
+          ntimes = 0;
+        }
+      }
+    }
+
+    //chesk each diagonal
+    // idk how to do this so fix it tmr.
+    for(int i = 0; i < x; i++){
+      int ntimes = 0
+      for(int j = 0; j < y; j++){
       }
     }
   }
