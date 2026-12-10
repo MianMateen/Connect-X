@@ -2,8 +2,6 @@
 #include <string>
 #include <array>
 #include <vector>
-#include <random>
-#include <ctime>
 #include "grid.h"
 
 class Connect{
@@ -13,6 +11,10 @@ public:
     y = y_val;
     consec = n;
     players = {"X", "O"};
+  }
+
+  Grid getgrid(){
+    return board;
   }
 
   bool win(std::string player){
@@ -32,6 +34,7 @@ public:
   }
 
   bool move();
+  bool aimove(int col, std::string piece);
 
 private:
 	Grid board;
@@ -48,6 +51,16 @@ bool Connect::move(){
   std::cin >> column;
   for (int row = x-1; row >= 0; row--){
     if (board.change(row, column - 1, players[turn % players.size()])){
+      turn++;
+      return true;
+    }
+  }
+  return false;
+}
+
+bool Connect::aimove(int col, std::string piece){
+  for (int row = x - 1; row >= 0;; row--){
+    if (board.change(row, col, piece)){
       turn++;
       return true;
     }

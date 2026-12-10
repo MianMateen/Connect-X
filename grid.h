@@ -7,6 +7,10 @@
 
 class Grid{
 public:
+  std::vector<std::vector<std::string>> getlayout(){
+    return layout;
+  }
+
 	int getx(){
 		return x;
 	}
