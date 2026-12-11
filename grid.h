@@ -93,7 +93,7 @@ bool Grid::checkconsec(std::string value, int n){
 	//checks each column
 	for (int j = 0; j < y; j++){
 		int ntimes = 0;
-		for (int i = 0; i < x; j++){
+		for (int i = 0; i < x; i++){
 			if(layout[i][j] == value){
 				ntimes += 1;
 				if(ntimes == n){

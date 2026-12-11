@@ -13,6 +13,14 @@ public:
     players = {"X", "O"};
   }
 
+  int gety(){
+    return y;
+  }
+
+  int getx(){
+    return x;
+  }
+
   Grid getgrid(){
     return board;
   }
@@ -22,7 +30,7 @@ public:
   }
 
   bool tie(){
-    if (!win(player[turn % players.size()]) && isfull()){
+    if (!win(players[turn % players.size()]) && board.isfull()){
       return true;
     } else{
       return false;
@@ -59,7 +67,7 @@ bool Connect::move(){
 }
 
 bool Connect::aimove(int col, std::string piece){
-  for (int row = x - 1; row >= 0;; row--){
+  for (int row = x - 1; row >= 0; row--){
     if (board.change(row, col, piece)){
       turn++;
       return true;
